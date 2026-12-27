@@ -1,0 +1,5 @@
+Aşağıdaki matematik problemini çöz.
+{context}
+Soru: {question}
+
+Çözümünü adım adım yaz. En son satıra yalnızca sayısal sonucu "Cevap: <sayı>" biçiminde yaz.

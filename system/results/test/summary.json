@@ -1,0 +1,17 @@
+{
+  "questions": 1172,
+  "base_answers": 1172,
+  "system_answers": 1172,
+  "base_accuracy_%": 67.5,
+  "base_correct": 791,
+  "base_no_answer": 17,
+  "system_accuracy_%": 72.9,
+  "system_correct": 854,
+  "gain_points": 5.4,
+  "helped": 97,
+  "hurt": 34,
+  "mcnemar_p": 3.32e-08,
+  "hint_path_questions": 329,
+  "hint_path_base_wrong": 280,
+  "hint_path_base_right": 49
+}

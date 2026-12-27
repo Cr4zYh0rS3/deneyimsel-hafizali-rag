@@ -1,0 +1,20 @@
+{
+  "dataset": "NovusResearch/gsm8k-Translated-TR",
+  "revision": "7c5a4d00d3d5aa0da19971b5f8d9c254397d49f8",
+  "seed": 20261213,
+  "rule": "clean train IDs sorted, shuffled with random.Random(seed); first 300 = dev, next 300 = confirmation, rest = memory pool (in shuffled order, pool_rank 0..; start subset = pool_rank 0-999). test = all clean test IDs.",
+  "drop_list": {
+    "file": "results/data/dropped_questions.jsonl",
+    "sha256": "772190114ad11e41132622fb920bd1feb74fb67a62880503b58a965542cf1a3c",
+    "dropped": 920
+  },
+  "counts": {
+    "memory_pool": 6100,
+    "test": 1172
+  },
+  "sha256": {
+    "memory_pool.jsonl": "5e6a1e8add150dd56598d1c11ed18ba7378846352911bfbe16cdab707a15c056",
+    "test.jsonl": "ce4847762fdbce8452afab5fa5c090a249489f5e02e54ab14e2b8e7e31a91a71"
+  },
+  "note": "The final system keeps memory_pool (learning phase) and test (final evaluation). dev and confirmation (300 + 300 training questions) were used only while the method was being chosen."
+}

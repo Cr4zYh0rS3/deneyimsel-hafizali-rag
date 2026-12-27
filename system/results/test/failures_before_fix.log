@@ -1,0 +1,111 @@
+--- test-00001
+Traceback (most recent call last):
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/client.py", line 641, in _validate_tenant_database
+    self._admin_client.get_tenant(name=tenant)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/client.py", line 721, in get_tenant
+    return self._server.get_tenant(name=name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/rust.py", line 175, in get_tenant
+    tenant = self.bindings.get_tenant(name)
+             ^^^^^^^^^^^^^
+AttributeError: 'RustBindingsAPI' object has no attribute 'bindings'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/client.py", line 105, in __init__
+    self._validate_tenant_database(tenant=self.tenant, database=self.database)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/client.py", line 650, in _validate_tenant_database
+    raise ValueError(
+        f"Could not connect to tenant {tenant}. Are you sure it exists?"
+    )
+ValueError: Could not connect to tenant default_tenant. Are you sure it exists?
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/crazyh0rse/dbrain/midRag/system/evaluate.py", line 48, in _run
+    row = fut.result()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/crazyh0rse/dbrain/midRag/system/evaluate.py", line 89, in work
+    t = answer(q["question_tr"], first={"answer": b["answer"], "solution": b["solution"]})
+  File "/Users/crazyh0rse/dbrain/midRag/system/pipeline.py", line 25, in answer
+    trace["retrieval"] = retrieve.candidates(question)        # step 3
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/retrieve.py", line 36, in candidates
+    return {"description": description, "candidates": search(description, k)}
+                                                      ~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/retrieve.py", line 27, in search
+    res = collection().query(query_embeddings=[[float(x) for x in vector]], n_results=k,
+          ~~~~~~~~~~^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/memory.py", line 50, in collection
+    return get_collection(open_db(), config.COLLECTION)
+                          ~~~~~~~^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/database.py", line 17, in open_db
+    return chromadb.PersistentClient(path=str(path or DB_PATH))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/__init__.py", line 228, in PersistentClient
+    return ClientCreator(tenant=tenant, database=database, settings=settings)
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/client.py", line 114, in __init__
+    SharedSystemClient._release_system(self._identifier)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/shared_system_client.py", line 124, in _release_system
+    system.stop()
+    ~~~~~~~~~~~^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/config.py", line 473, in stop
+    component.stop()
+    ~~~~~~~~~~~~~~^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/rust.py", line 131, in stop
+    del self.bindings
+        ^^^^^^^^^^^^^
+AttributeError: 'RustBindingsAPI' object has no attribute 'bindings'
+
+--- test-00007
+Traceback (most recent call last):
+  File "/Users/crazyh0rse/dbrain/midRag/system/evaluate.py", line 48, in _run
+    row = fut.result()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/crazyh0rse/dbrain/midRag/system/evaluate.py", line 89, in work
+    t = answer(q["question_tr"], first={"answer": b["answer"], "solution": b["solution"]})
+  File "/Users/crazyh0rse/dbrain/midRag/system/pipeline.py", line 25, in answer
+    trace["retrieval"] = retrieve.candidates(question)        # step 3
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/retrieve.py", line 36, in candidates
+    return {"description": description, "candidates": search(description, k)}
+                                                      ~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/retrieve.py", line 27, in search
+    res = collection().query(query_embeddings=[[float(x) for x in vector]], n_results=k,
+          ~~~~~~~~~~^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/memory.py", line 50, in collection
+    return get_collection(open_db(), config.COLLECTION)
+                          ~~~~~~~^^
+  File "/Users/crazyh0rse/dbrain/midRag/system/database.py", line 17, in open_db
+    return chromadb.PersistentClient(path=str(path or DB_PATH))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/__init__.py", line 228, in PersistentClient
+    return ClientCreator(tenant=tenant, database=database, settings=settings)
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/client.py", line 69, in __init__
+    super().__init__(settings=settings)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/shared_system_client.py", line 25, in __init__
+    SharedSystemClient._create_system_if_not_exists(self._identifier, settings)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/crazyh0rse/dbrain/midRag/.venv/lib/python3.13/site-packages/chromadb/api/shared_system_client.py", line 49, in _create_system_if_not_exists
+    return cls._identifier_to_system[identifier]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: '/Users/crazyh0rse/dbrain/midRag/system/db'
+

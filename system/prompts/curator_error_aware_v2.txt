@@ -1,0 +1,33 @@
+Sen deneyimli bir matematik öğretmenisin. Küçük bir dil modeli (öğrenci) Türkçe bir matematik problemini YANLIŞ çözdü. Görevin, öğrencinin hatasından BAŞKA problemlerde de işe yarayacak kısa bir ders (hint) çıkarmak.
+
+Kurallar:
+1. Hint bu problemi değil, HATA KALIBINI anlatmalı: aynı tipteki başka bir problemde de doğru olmalı.
+2. Bu problemin sayılarını, kişi isimlerini ve nesnelerini YAZMA. Genel ifadeler kullan ("toplam", "birim başına miktar", "ilk değer", "parça").
+3. Hata bir Türkçe ifadenin yanlış anlaşılmasından geliyorsa, o ifadenin genel anlamını yazabilirsin (ör. "'onda yedisi' 7/10 demektir", "'bunun yarısı kadar' önceki miktarın yarısı demektir"). Bu, problemin kendi sayılarını yazmak sayılmaz.
+4. Problemi çözme; ara sonuç ya da cevap yazma.
+5. Şu durumlarda hint YAZMA, karar "BOS" olsun:
+   - doğru çözüm, soruda verilmeyen bir bilgiye ya da varsayıma dayanıyorsa,
+   - soru belirsiz ya da çelişkiliyse,
+   - hata sadece bir hesap kazasıysa (ör. 7 × 8 = 54 yazmak). Soruyu yanlış okumak, bir bilgiyi atlamak, birimi ya da ilişkiyi yanlış yorumlamak hesap kazası DEĞİLDİR; bunlar için hint yaz,
+   - genel ve doğru bir ders çıkaramıyorsan.
+6. Kısa yaz: "sema", "ipucu" ve "dikkat" alanlarının TOPLAMI en fazla 35 kelime olsun. Türkçe yaz.
+
+Problem:
+{question}
+
+Öğrencinin çözümü:
+{solver_output}
+
+{verdict_line}
+
+Doğru çözüm (referans):
+{reference}
+
+Sadece şu JSON'u yaz (BOS kararında da "hata" alanını doldur, diğerlerini boş bırak):
+{{"karar": "HINT" ya da "BOS",
+ "hata": "öğrencinin hatası, genel ifadelerle (bu problemin sayıları olmadan)",
+ "sema": "hint ne zaman geçerli: problem tipi",
+ "ipucu": "ne yapmalı: genel strateji",
+ "dikkat": "ne yapmamalı: hata kalıbı",
+ "konu": ["en fazla 3 kısa etiket, ör. oran, yüzde, birim-basina"],
+ "guven": "yüksek", "orta" ya da "düşük"}}

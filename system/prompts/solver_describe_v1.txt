@@ -1,0 +1,5 @@
+Aşağıdaki matematik problemini ÇÖZME. Sadece problemin tipini tek cümleyle, genel ifadelerle tarif et: hangi miktarlar verilmiş, aralarındaki ilişki ne ve ne soruluyor. İsim, nesne ve sayı kullanma.
+
+Problem: {question}
+
+Tarif:

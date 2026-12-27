@@ -1,0 +1,11 @@
+# Python 3.13. Install into a virtual environment:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# Versions are the ones the system was built and tested with.
+huggingface_hub==2.7.0        # solver calls (Hugging Face Inference Providers)
+anthropic==2.20.0             # curator calls (learning phase)
+httpx==0.29.0                 # decision model calls
+chromadb==1.5.9               # vector database
+sentence-transformers==6.3.0  # BGE-M3 embedding model
+transformers==5.27.0
+torch==2.15.0
+numpy==2.5.5
+pytest==9.2.0                 # tests
